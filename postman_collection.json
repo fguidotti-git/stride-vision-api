@@ -1,0 +1,63 @@
+﻿{
+  "info": {
+    "name": "STRIDE Vision API",
+    "_postman_id": "e5b6c1b0-0000-4000-9000-abcdef123456",
+    "description": "Analyze architecture diagrams with Azure OpenAI (vision) and output STRIDE JSON + Markdown.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Health",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": { "raw": "http://127.0.0.1:8000/health", "protocol": "http", "host": ["127.0.0.1"], "port": "8000", "path": ["health"] }
+      }
+    },
+    {
+      "name": "Analyze (image_url)",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "formdata",
+          "formdata": [
+            { "key": "image_url", "value": "https://example.com/diagram.png", "type": "text" },
+            { "key": "markdown_only", "value": "false", "type": "text" }
+          ]
+        },
+        "url": { "raw": "http://127.0.0.1:8000/analyze", "protocol": "http", "host": ["127.0.0.1"], "port": "8000", "path": ["analyze"] }
+      }
+    },
+    {
+      "name": "Analyze (upload file)",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "formdata",
+          "formdata": [
+            { "key": "file", "type": "file", "src": "" },
+            { "key": "markdown_only", "value": "false", "type": "text" }
+          ]
+        },
+        "url": { "raw": "http://127.0.0.1:8000/analyze", "protocol": "http", "host": ["127.0.0.1"], "port": "8000", "path": ["analyze"] }
+      }
+    },
+    {
+      "name": "Analyze (Markdown only)",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "formdata",
+          "formdata": [
+            { "key": "image_url", "value": "https://example.com/diagram.png", "type": "text" },
+            { "key": "markdown_only", "value": "true", "type": "text" }
+          ]
+        },
+        "url": { "raw": "http://127.0.0.1:8000/analyze", "protocol": "http", "host": ["127.0.0.1"], "port": "8000", "path": ["analyze"] }
+      }
+    }
+  ]
+}
